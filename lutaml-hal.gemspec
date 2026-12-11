@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   # Runtime dependencies
   spec.add_dependency 'faraday', '~> 2.7'
   spec.add_dependency 'faraday-follow_redirects', '~> 0.5'
-  spec.add_dependency 'lutaml-model', '~> 0.8.148'
+  spec.add_dependency "lutaml", "~> 0.12.0"
   spec.add_dependency 'lutaml-store', '~> 0.3.2'
   spec.add_dependency 'rainbow', '~> 3.1'
   # JSON bodies are parsed with yeptris (strict RFC 8259 surface), not the
