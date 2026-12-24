@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build & Development Commands
 
 ```bash
-bundle install                  # Install dependencies (lutaml-store from rubygems)
+bundle install                  # Install dependencies (lutaml from rubygems)
 bundle exec rake                # Run specs + rubocop (default task)
 bundle exec rspec               # Run all specs
 bundle exec rspec spec/lutaml/hal/client_spec.rb       # Run a single spec file
@@ -73,7 +73,7 @@ The cache subsystem uses `Lutaml::Store::CacheStore` exclusively for persistence
 ### Dependencies
 
 - `lutaml-model`: serialization framework (Serializable, key_value mappings, attribute definitions)
-- `lutaml-store` (~> 0.2): cache store abstraction with TTL, LRU, and multiple adapters (memory/filesystem/sqlite)
+- `Lutaml::Store` (built into `lutaml` >= 0.12.23): cache store abstraction with TTL, LRU, and multiple adapters (memory/filesystem/sqlite)
 - `faraday` + `faraday-follow_redirects`: HTTP client
 
 ### Register ID Propagation
