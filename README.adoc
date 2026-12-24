@@ -28,7 +28,7 @@ APIs.
 * Classes for modeling HAL resources and links
 * A client for making HTTP requests to HAL APIs
 * Tools for pagination and resource resolution
-* Integration with the `lutaml-model` serialization framework
+* Integration with the `lutaml` serialization framework
 * Error handling and response validation for API interactions
 * Comprehensive embed support for reducing HTTP requests and improving performance
 * Built-in rate limiting with exponential backoff and retry logic

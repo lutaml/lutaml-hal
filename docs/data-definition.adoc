@@ -138,7 +138,7 @@ A resource attribute is a direct property of the HAL resource.
 These attributes typically hold values of simple data types, and are directly
 serialized into JSON.
 
-These attributes are declared using the `attribute` method from `lutaml-model`.
+These attributes are declared using the `attribute` method from `lutaml`.
 
 [example]
 ====
@@ -146,7 +146,7 @@ A HAL resource of class `Product` can have attributes `id`, `name`, and `price`.
 ====
 
 Please refer to syntax as described in the
-https://github.com/lutaml/lutaml-model[`lutaml-model`] documentation.
+https://github.com/lutaml/lutaml[`lutaml`] documentation.
 
 ==== Example of a resource model with attributes
 
@@ -175,7 +175,7 @@ formats can also be supported.
 
 The mapping between the HAL model attributes and their corresponding JSON
 serialization is performed using the `key_value do` or `json do` blocks from
-`lutaml-model`. The mapping of the contents of `_links` is automatically
+`lutaml`. The mapping of the contents of `_links` is automatically
 performed using `hal_link`.
 
 [example]
@@ -186,7 +186,7 @@ corresponding JSON keys, namely, `"id"`, `"name"`, and `"price"`.
 ====
 
 Please refer to syntax as described in the
-https://github.com/lutaml/lutaml-model[`lutaml-model`] documentation.
+https://github.com/lutaml/lutaml[`lutaml`] documentation.
 
 ==== Example of a resource model with serialization mapping
 

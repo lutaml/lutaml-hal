@@ -14,11 +14,11 @@ bundle exec rubocop             # Lint
 bundle exec rubocop -A          # Auto-correct lint offenses
 ```
 
-The spec helper configures `lutaml-model` with `json_adapter_type = :standard_json`.
+The spec helper configures `lutaml` with `json_adapter_type = :standard_json`.
 
 ## Architecture
 
-`lutaml-hal` is a Ruby gem that provides a HAL (Hypertext Application Language) client framework built on top of `lutaml-model`. It follows a two-phase design: **definition** (declare resource models, register endpoints) then **runtime** (fetch resources, navigate links).
+`lutaml-hal` is a Ruby gem that provides a HAL (Hypertext Application Language) client framework built on top of `lutaml`. It follows a two-phase design: **definition** (declare resource models, register endpoints) then **runtime** (fetch resources, navigate links).
 
 All internal library loading uses Ruby `autoload` (defined in parent namespace files: `lib/lutaml/hal.rb`, `lib/lutaml/hal/cache.rb`). No `require_relative` or `require` for internal code.
 
@@ -32,7 +32,7 @@ All internal library loading uses Ruby `autoload` (defined in parent namespace f
 
 ### Key Components
 
-- **`Resource`** (`lib/lutaml/hal/resource.rb`): Base class for HAL models. Subclasses use `hal_link` to declare links. Uses `lutaml-model`'s `Serializable` and `key_value` for JSON serialization. `LinkClassFactory` and `LinkSetClassFactory` dynamically generate per-resource Link and LinkSet subclasses at class definition time.
+- **`Resource`** (`lib/lutaml/hal/resource.rb`): Base class for HAL models. Subclasses use `hal_link` to declare links. Uses `lutaml`'s `Serializable` and `key_value` for JSON serialization. `LinkClassFactory` and `LinkSetClassFactory` dynamically generate per-resource Link and LinkSet subclasses at class definition time.
 
 - **`Link`** (`lib/lutaml/hal/link.rb`): Represents a HAL `"_links"` entry. `#realize` resolves the link to a Resource by making an HTTP request. Checks for embedded content first (from `_embedded` in parent response) before making a network call.
 
@@ -72,7 +72,7 @@ The cache subsystem uses `Lutaml::Store::CacheStore` exclusively for persistence
 
 ### Dependencies
 
-- `lutaml-model`: serialization framework (Serializable, key_value mappings, attribute definitions)
+- `lutaml`: serialization framework (Serializable, key_value mappings, attribute definitions)
 - `Lutaml::Store` (built into `lutaml` >= 0.12.23): cache store abstraction with TTL, LRU, and multiple adapters (memory/filesystem/sqlite)
 - `faraday` + `faraday-follow_redirects`: HTTP client
 
